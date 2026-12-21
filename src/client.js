@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@lizimin/dsh-teyvat-themes',
+  id: '@lizimin/dsh-genshin-themes',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
@@ -8,7 +8,7 @@ window.__ModuleLoader__.load({
     const css = __CSS__;
     __COMPANION__
     const NS = 'teyvat-themes';
-    const SOURCE = '@lizimin/dsh-teyvat-themes';
+    const SOURCE = '@lizimin/dsh-genshin-themes';
     const KEY = 'dsh.teyvat-themes.view.v1';
     const IMAGE_KEY = 'dsh.teyvat-themes.image.v1';
     __GLASS__
@@ -28,7 +28,7 @@ window.__ModuleLoader__.load({
         reduced: 'Your system’s reduced-motion setting pauses animation and walking. You can still preview each pose.',
         walk: 'Take a walk', stay: 'Stay here', quests: 'Quest-style workspace sidebar',
         workingLine: 'Work is underway.', waitingLine: 'Your input is needed.', doneLine: 'The turn has ended.', errorLine: 'Something went wrong. Check the conversation.',
-        title: 'Teyvat themes', nation: 'Region', off: 'Harness default', ambient: 'Atmosphere', subtle: 'Subtle', intensity: 'Palette',
+        title: 'Genshin Themes', nation: 'Region', off: 'Harness default', ambient: 'Atmosphere', subtle: 'Subtle', intensity: 'Palette',
         hint: 'Choose a region for its landscape and colors. Harness Settings controls light, dark and system appearance. Choices and images stay in this browser.',
         restore: 'Reset theme & companion', saved: 'Settings saved in this browser', unsaved: 'Settings applied for this page only. Browser storage is unavailable.', failed: 'Could not apply this theme. Try another region or reset.', compact: 'Teyvat',
         unofficial: 'Unofficial fan plugin. Standard wallpapers and Zhongli’s portrait are user-supplied.',
@@ -55,7 +55,7 @@ window.__ModuleLoader__.load({
         reduced: '系统已启用减少动态效果，动画和散步已暂停，仍可预览各个姿势。',
         walk: '散步', stay: '原地休息', quests: '任务式工作区侧栏',
         workingLine: '正在处理。', waitingLine: '有事待你确认。', doneLine: '本轮已结束。', errorLine: '出了点状况，请查看对话。',
-        title: '提瓦特主题', nation: '地区', off: 'Harness 默认', ambient: '地区氛围', subtle: '轻盈底色', intensity: '配色',
+        title: '原神主题', nation: '地区', off: 'Harness 默认', ambient: '地区氛围', subtle: '轻盈底色', intensity: '配色',
         hint: '选择地区，启用对应风景插画与配色。明亮、深色与跟随系统仍由 Harness 设置控制；选择和图片只保存在当前浏览器。',
         restore: '重置主题与陪伴', saved: '设置已保存在当前浏览器', unsaved: '设置仅在当前页面应用；浏览器存储不可用。', failed: '无法应用此主题，请尝试其他地区或重置。', compact: '提瓦特',
         unofficial: '非官方原神同人插件。标准壁纸与钟离画像由用户提供。',

@@ -1,12 +1,12 @@
-# Teyvat themes
+# Genshin Themes
 
 An unofficial Genshin-inspired plugin for DeepSeek Harness **0.3.0-rc.3 or compatible 0.3.x**. Choose a landscape from eight regions or use a local picture. Pair any light or dark palette with one of three floating companions: Zhongli, Kamisato Ayaka or Xiao. No external requests, game fonts, audio, model calls or runtime dependencies.
 
 ## Install
 
-In DeepSeek Harness, open **Plugins → Add plugin** and enter `@lizimin/dsh-teyvat-themes`. Alternatively, download the [release archive](https://github.com/Ziminli/dsh-teyvat-themes/releases/latest), verify its SHA-256 checksum and extract it. Select the extracted `package` directory as a local plugin. Remove any development copy first to avoid duplicate registrations.
+In DeepSeek Harness, open **Plugins → Add plugin** and enter `@lizimin/dsh-genshin-themes`. Alternatively, download the [release archive](https://github.com/Ziminli/dsh-genshin-themes/releases/latest), verify its SHA-256 checksum and extract it. Select the extracted `package` directory as a local plugin. Remove any development copy first to avoid duplicate registrations.
 
-Open **Teyvat themes → Region** in the sidebar. Choose a region to enable the theme. **Harness default** restores the native palette.
+Open **Genshin Themes → Region** in the sidebar. Choose a region to enable the theme. **Harness default** restores the native palette.
 
 ![All 24 wallpapers](docs/regional-wallpapers.jpg)
 
@@ -23,7 +23,7 @@ Open **Teyvat themes → Region** in the sidebar. Choose a region to enable the 
 
 ## Companions · animation gallery
 
-Each companion has fourteen animations, including both walking directions. Switch characters under **Teyvat themes → Companion**. Your choice is saved with your other view settings.
+Each companion has fourteen animations, including both walking directions. Switch characters under **Genshin Themes → Companion**. Your choice is saved with your other view settings.
 
 ### 钟离 · Zhongli
 
@@ -65,11 +65,11 @@ Each companion has fourteen animations, including both walking directions. Switc
 
 Zhongli raises stone steles, Ayaka summons ice shards and Xiao summons jade spears. Each object represents one running subagent, up to three. Waiting for input, turn end and errors take priority. Once all subagents stop, the companion resumes their working animation if the main session is still running.
 
-Open **Teyvat themes → Companion** and select a count under **Direct subagents** to replay the effect. Previews never start agents. Turning off animation or enabling system reduced motion shows matching stills.
+Open **Genshin Themes → Companion** and select a count under **Direct subagents** to replay the effect. Previews never start agents. Turning off animation or enabling system reduced motion shows matching stills.
 
 ## Use
 
-1. Open **Teyvat themes** at the end of the left sidebar’s panel shortcuts (mountain and star icon). **Back to chat** returns to the conversation. The same settings remain available under **Plugins → Teyvat themes**. Turn **Quest-style workspace sidebar** on or off independently of scenery.
+1. Open **Genshin Themes** at the end of the left sidebar’s panel shortcuts (mountain and star icon). **Back to chat** returns to the conversation. The same settings remain available under **Plugins → Genshin Themes**. Turn **Quest-style workspace sidebar** on or off independently of scenery.
 2. Choose a **Region** from the quest list. Under the panorama, choose **Standard 1** (default), **Standard 2**, or the region’s retained **Classic** or **Painted** scene. If using a custom image or no scenery, click **Show regional artwork** first. The same choices appear under **Wallpaper & glass → Scenery → Regional artwork**. Each region remembers its own selection across light and dark modes. Previously saved Painted choices carry over where available; other regions start on Standard 1.
 3. In **Wallpaper & glass**, select the illustration, custom picture or no scenery. Choose **Clear** for a sharp, full-strength picture, **Balanced** for everyday use or **Focus** for dense text. Hold **Alt+Shift+H** to hide the picture temporarily.
 4. **Add your picture** accepts PNG/JPEG/WebP up to 32 MiB and 64 megapixels. Files over 2 MiB are optimized locally to a WebP or JPEG copy (up to 3072 pixels on the long side, reducing further if necessary). The original stays unchanged. The resulting image is previewed locally; it is never uploaded. One custom picture is shared across regions. Importing while Harness default is selected activates Liyue as a starting palette. **Delete my picture** removes its browser storage entry and restores the preset.

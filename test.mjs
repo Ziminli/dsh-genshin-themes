@@ -39,7 +39,7 @@ for (const locale of ['en', 'zh']) {
   assert.ok(metadata.meta.title && metadata.meta.description);
 }
 for (const file of ['index.js', 'client.js', 'cordis.patch.yml', 'icon.svg', 'README.md', 'LICENSE', 'CHANGELOG.md']) await access(new URL(file, import.meta.url));
-assert.equal(manifest.name, '@lizimin/dsh-teyvat-themes');
+assert.equal(manifest.name, '@lizimin/dsh-genshin-themes');
 assert.ok(source.includes(`id: '${manifest.name}'`));
 assert.ok((await readFile(new URL('./cordis.patch.yml', import.meta.url), 'utf8')).includes(`name: '${manifest.name}'`));
 assert.ok(manifest.engines.dsh.includes('0.3.0-rc.3'));
