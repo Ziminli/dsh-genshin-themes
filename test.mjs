@@ -86,13 +86,27 @@ assert.ok(css.includes('prefers-reduced-motion'));
 assert.ok(css.includes('pointer-events:none!important'));
 assert.ok(source.includes('prefers-reduced-transparency'));
 assert.ok(!/__GLASS__|__GLASS_CONTROLS__|tt-scenery/.test(source));
-const readme = await readFile(new URL('./README.md', import.meta.url), 'utf8');
+const gallery = await readFile(new URL('./docs/companions.md', import.meta.url), 'utf8');
+for (const [file, other] of [['README.md', 'README.zh-CN.md'], ['README.zh-CN.md', 'README.md']]) {
+  const readme = await readFile(new URL(file, import.meta.url), 'utf8');
+  assert.ok(readme.includes(`](${other})`), file);
+  assert.doesNotMatch(readme, /\b(classic|painted)\b/i);
+  for (const image of ['regional-wallpapers.jpg', 'glass-preview.png', 'glass-panels.png', 'glass.png']) {
+    assert.ok(readme.includes(`](docs/${image})`), image);
+    await access(new URL(`docs/${image}`, import.meta.url));
+  }
+  for (const id of characters) {
+    assert.ok(readme.includes(`](docs/companions.md#${id})`), `${file}: ${id}`);
+    assert.ok(readme.includes(`](docs/${id}-gallery.gif)`), `${file}: ${id}`);
+  }
+}
+assert.ok(source.includes('非官方原神同人插件。标准壁纸与角色画像由用户提供。'));
 for (const character of characters) {
+  assert.ok(gallery.includes(`id="${character}"`));
   for (const mood of ['idle','tea','sleep','walk','held','wave','working','waiting','done','error','command1','command2','command3','gallery']) {
-    if (mood === 'gallery') continue;
-    const path = `docs/gifs/${character}/${mood}.gif`;
-    assert.ok(readme.includes(`](${path})`), path);
-    const data = await readFile(new URL(path, import.meta.url));
+    const path = mood === 'gallery' ? `${character}-gallery.gif` : `gifs/${character}/${mood}.gif`;
+    assert.ok(gallery.includes(`](${path})`), path);
+    const data = await readFile(new URL(`docs/${path}`, import.meta.url));
     assert.equal(data.toString('ascii',0,6), 'GIF89a');
     assert.ok(data.includes('NETSCAPE2.0'));
   }

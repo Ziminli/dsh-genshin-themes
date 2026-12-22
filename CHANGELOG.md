@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-12-22
+
+- Added English and Simplified Chinese guides with light and dark sidebar previews, wallpaper and glass controls, and a companion animation gallery.
+- Renamed the third wallpaper option to Landscape (风景画) without changing saved selections. Clarified artwork credits in settings and documentation.
+
 ## 1.0.1 — 2026-12-21
 
 Renamed the plugin to Genshin Themes (`@lizimin/dsh-genshin-themes`). Remove `@lizimin/dsh-teyvat-themes` before installing the new package. Local preference keys and artwork are unchanged.
