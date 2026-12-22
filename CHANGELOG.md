@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — 2026-12-22
+
+- Added Venti, Aether and Lumine, each with 14 animations and reduced-motion stills.
+- Choose a custom color for each region and restore any of its five previous colors. Resetting one region preserves its color history.
+- Strengthened light-mode tints and added an optional setting to match the quest sidebar to the region color.
+- The generated client is included in the installable package. Build it locally when working from a Git checkout.
+
 ## 1.0.2 — 2026-12-22
 
 - Added English and Simplified Chinese guides with light and dark sidebar previews, wallpaper and glass controls, and a companion animation gallery.

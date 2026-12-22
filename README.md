@@ -49,8 +49,13 @@ Choose a companion independently of your region. They react to session status wi
 | ![Zhongli](docs/gifs/zhongli/idle.gif) | [Zhongli](docs/companions.md#zhongli) | Stone steles | [Animation sheet](docs/zhongli-gallery.gif) |
 | ![Ayaka](docs/gifs/ayaka/idle.gif) | [Kamisato Ayaka](docs/companions.md#ayaka) | Ice shards | [Animation sheet](docs/ayaka-gallery.gif) |
 | ![Xiao](docs/gifs/xiao/idle.gif) | [Xiao](docs/companions.md#xiao) | Jade spears | [Animation sheet](docs/xiao-gallery.gif) |
+| ![Venti](docs/gifs/venti/idle.gif) | [Venti](docs/companions.md#venti) | Anemo Crystalflies | [Animation sheet](docs/venti-gallery.gif) |
+| ![Aether](docs/gifs/aether/idle.gif) | [Aether](docs/companions.md#aether) | Golden stars | [Animation sheet](docs/aether-gallery.gif) |
+| ![Lumine](docs/gifs/lumine/idle.gif) | [Lumine](docs/companions.md#lumine) | Inteyvats | [Animation sheet](docs/lumine-gallery.gif) |
 
 ## Usage
+
+Under **Region**, choose a **Region color** and optionally enable **Match quest list to region color**. Each region remembers five previous colors. Click a swatch to restore it. **Reset this color** keeps the history.
 
 ### Choose a scene
 
@@ -73,6 +78,8 @@ For a sharp landscape, set **Wallpaper → Blur** to **0 px**. If text blends in
 ### Interact with a companion
 
 - In **Companion**, select a character. Drag to move, or focus the companion and use the arrow keys. Hold **Shift** for larger steps. Click for a greeting, a break or **Take a walk**. Choose **Stay here** to stop walking.
+- Venti calls the wind while working. Click him and choose **Play the lyre** for a silent break, or turn off walking, close the menu and move the pointer away for eight idle seconds.
+- Aether maps a route while working. Lumine traces a constellation. Click Aether to **Play cards** or Lumine to **Smell a flower**.
 - Select a count under **Direct subagents** to preview the effect without starting agents. One object represents one active subagent; three means three or more. Waiting, turn end and errors take priority. A turn ending does not imply success.
 - Turning off **Animation** or enabling system reduced motion stops walking and uses still poses.
 

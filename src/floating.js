@@ -22,9 +22,9 @@ function RoamingPet({ motion, walk, activity, companion }) {
   const manual = open && gesture?.name;
   React.useLayoutEffect(() => { if (activity !== 'idle') setGesture(null); }, [activity]);
   const mood = held ? 'held' : manual || (activity !== 'idle' ? activity : roaming ? 'walk' : resting ? rest : 'idle');
-  // Personal lines belong to the companion; session status lines are shared.
-  const line = name => /^(idle|tea|wave)$/.test(name) ? ct(companion, name + 'Line') : t(name + 'Line');
-  const hint = activity === 'idle' ? ct(companion, 'petHint') : ct(companion, 'petHint') + ' · ' + t(activity + 'Line');
+  // Use the same localized line in the menu and the accessible hint. ct falls back to shared status text.
+  const line = name => ct(companion, name + 'Line');
+  const hint = ct(companion, 'petHint') + (activity === 'idle' ? '' : ' · ' + line(activity));
   // One pending timeout at most. Interrupting rest cancels the entire sequence.
   React.useEffect(() => {
     setRest('idle');

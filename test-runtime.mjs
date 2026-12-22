@@ -7,6 +7,7 @@ let source = await readFile(new URL('./client.js', import.meta.url), 'utf8');
 source = source.replace('function tokensFor(state) {', 'globalThis.helpers = { normalize, validImage, motionKey, motionSource, motions, dictionaries, companions, characters }; function tokensFor(state) {');
 source = source.replace('function SessionCompanion(', 'Object.assign(globalThis.helpers, { localAgents, sameAgents, steleCount, petActivity }); function SessionCompanion(');
 source = source.replace("ctx.slots.inject('plugins.bundle.config'", "ctx.testHooks({ glassPreset, glassCSS, pictureCSS, sourceFor, selectStyle, styleFor, selectScenery, sceneryChoice, normalizeGlass, sessionPhase, reaction, questSidebarCSS, choose, importImage, removeImage, reset, generation: () => imageGeneration, snapshot: () => snapshot }); ctx.slots.inject('plugins.bundle.config'");
+source = source.replace('ctx.testHooks({ glassPreset', 'ctx.testHooks({ setColor, glassPreset');
 const makeRuntime = (seed = {}, blocked = false, codecs = {}) => {
   let plugin, hooks;
   const values = new Map(Object.entries(seed));
@@ -29,11 +30,76 @@ const makeRuntime = (seed = {}, blocked = false, codecs = {}) => {
   return { hooks, entries, values, listeners, blockStorage: () => { blocked = true; }, helpers: sandbox.helpers, tokens: () => activeTokens, removed: () => removed, dispose: () => { for (const cleanup of cleanups.reverse()) cleanup(); } };
 };
 const KEY = 'dsh.teyvat-themes.view.v1', IMAGE = 'dsh.teyvat-themes.image.v1';
+const historyApp = makeRuntime({[KEY]: JSON.stringify({nation:'liyue', colors:{liyue:'#aaaaaa'}})});
+const pick = color => historyApp.hooks.setColor('liyue',color);
+const recent = () => Array.from(historyApp.hooks.snapshot().state.recentColors.liyue);
+pick('#111111');
+assert.deepEqual(recent(),['#AAAAAA']);
+for (const color of ['#222222','#333333','#444444','#555555','#666666']) pick(color);
+assert.deepEqual(recent(),['#555555','#444444','#333333','#222222','#111111']);
+pick('#333333'); pick('#333333');
+assert.deepEqual(recent(),['#666666','#555555','#444444','#222222','#111111']);
+pick(null);
+assert.deepEqual(recent(),['#333333','#666666','#555555','#444444','#222222']);
+historyApp.hooks.setColor('inazuma','#abcd00');
+historyApp.hooks.setColor('inazuma','#abcdef');
+const historyReload = makeRuntime({[KEY]:historyApp.values.get(KEY)});
+const storedHistory = historyReload.hooks.snapshot().state.recentColors;
+assert.deepEqual(Array.from(storedHistory.liyue),recent());
+assert.deepEqual(Array.from(storedHistory.inazuma),['#ABCD00']);
+historyReload.hooks.reset();
+assert.deepEqual(Object.keys(historyReload.hooks.snapshot().state.recentColors),[]);
+historyReload.dispose(); historyApp.dispose();
+console.log('PASS: five previous colors per region, recall, deduplication, reset and reload.');
 const lunar = makeRuntime({[KEY]: JSON.stringify({nation:'nod-krai', background:'preset', glass:{main:{blur:7}}})});
 const lunarScene = () => lunar.hooks.sourceFor(lunar.hooks.snapshot().state);
 assert.equal(lunar.hooks.snapshot().state.nation, 'nod-krai');
 assert.equal(lunar.tokens()['--dsw-alias-bg-base'].dark, '#10142A');
-assert.equal(lunar.tokens()['--dsw-alias-bg-base'].light, '#F5F6FE');
+assert.equal(lunar.tokens()['--dsw-alias-bg-base'].light, '#EBEDF8');
+const colorApp = makeRuntime();
+const colorState = () => colorApp.hooks.snapshot().state;
+const update = patch => colorApp.hooks.choose({ ...colorState(), ...patch });
+const sidebar = mode => colorApp.hooks.questSidebarCSS(mode, colorState());
+const lum = hex => hex.slice(1).match(/../g).reduce((sum, part, i) => {
+  const v = parseInt(part, 16) / 255;
+  return sum + [.2126,.7152,.0722][i] * (v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
+}, 0);
+const lightBases = new Set();
+for (const {id} of JSON.parse(await readFile(new URL('./palettes.json', import.meta.url), 'utf8'))) {
+  update({nation:id, followColor:true});
+  for (const color of [null,'#000000','#ffffff','#ff00aa','#00ff00','#ffff00','#0000ff']) {
+    update({colors:{[id]:color}});
+    const tokens = colorApp.tokens();
+    if (!color) lightBases.add(tokens['--dsw-alias-bg-base'].light);
+    for (const mode of ['light','dark']) {
+      colorApp.hooks.changeScheme(mode);
+      assert.doesNotMatch(sidebar(mode), /undefined|#005491|#5bd8ff/);
+      for (const bg of ['alias-bg-base','specific-sidebar-fill','alias-bg-layer-1','alias-bg-layer-2']) {
+        const a = lum(tokens['--dsw-'+bg][mode]);
+        const b = lum(tokens['--dsw-alias-label-secondary'][mode]);
+        assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05) >= 4.5, `${id} ${mode} ${color} ${bg}`);
+      }
+    }
+  }
+}
+assert.equal(lightBases.size, 8);
+update({nation:'liyue', colors:{liyue:'#990044',inazuma:'#001177',natlan:'red;}',off:'#111111'}});
+assert.deepEqual({...colorState().colors}, {liyue:'#990044',inazuma:'#001177'});
+const restoredColor = makeRuntime({[KEY]:colorApp.values.get(KEY)});
+assert.equal(restoredColor.hooks.snapshot().state.followColor,true);
+assert.equal(restoredColor.tokens()['--dsw-alias-bg-base'].light,colorApp.tokens()['--dsw-alias-bg-base'].light);
+restoredColor.dispose();
+const redList = sidebar('light');
+update({colors:{...colorState().colors,liyue:null}});
+assert.notEqual(sidebar('light'),redList);
+assert.deepEqual({...colorState().colors},{inazuma:'#001177'});
+update({followColor:false});
+assert.match(sidebar('light'),/#005491/);
+update({nation:'off',followColor:true});
+assert.match(sidebar('dark'),/#5bd8ff/);
+assert.equal(colorApp.tokens(),null);
+colorApp.dispose();
+console.log('PASS: regional colors, scheme changes, surface contrast, quest accents, reset and persistence.');
 const wallpapers = new Set();
 const painted = new Set(['liyue', 'fontaine', 'natlan', 'snezhnaya']);
 for (const {id} of JSON.parse(await readFile(new URL('./palettes.json', import.meta.url), 'utf8'))) {
@@ -134,15 +200,42 @@ for (const character of Object.keys(motions)) {
   }
 }
 assert.deepEqual(Object.keys(dictionaries.en).sort(), Object.keys(dictionaries.zh).sort());
-assert.deepEqual([...characters], ['ayaka', 'zhongli', 'xiao']);
+assert.deepEqual([...characters], ['ayaka', 'zhongli', 'xiao', 'venti', 'aether', 'lumine']);
 assert.deepEqual(Object.keys(motions).sort(), [...characters].sort());
 assert.deepEqual(Object.keys(companions).sort(), [...characters].sort());
+for (const [id, locale, name, action, work, labels] of [
+  ['aether', 'en', 'Aether', /play cards/i, /map a route/i, ['1 golden star', '2 golden stars', '3 golden stars']],
+  ['aether', 'zh', '空', /打牌/, /规划路线/, ['一颗金星', '两颗金星', '三颗金星']],
+  ['lumine', 'en', 'Lumine', /smell a flower/i, /constellation/i, ['1 Inteyvat', '2 Inteyvats', '3 Inteyvats']],
+  ['lumine', 'zh', '荧', /闻花香/, /星座/, ['一朵因提瓦特花', '两朵因提瓦特花', '三朵因提瓦特花']],
+]) {
+  const text = companions[id][locale];
+  assert.equal(text.name, name);
+  assert.match(text.tea, action);
+  assert.match(text.restHint, action);
+  assert.match(text.poseWorking, work);
+  assert.deepEqual([text.stele1, text.stele2, text.stele3], labels);
+  assert.ok(text.commandHint.includes(labels[0].slice(2)));
+  for (const key of ['workingLine','waitingLine','doneLine','errorLine']) assert.ok(text[key]);
+}
 assert.match(companions.xiao.en.tea, /almond tofu/i);
 assert.match(companions.xiao.zh.tea, /杏仁豆腐/);
 assert.match(companions.xiao.en.commandHint, /jade spear/);
 assert.match(companions.xiao.zh.commandHint, /玉枪/);
-for (const key of ['poseIdle','poseTea','poseSleep','poseWave','poseWorking','poseWaiting','poseDone','poseError']) {
-  for (const locale of ['en','zh']) assert.ok(companions.xiao[locale][key], `${locale}.xiao.${key}`);
+for (const [locale, lyre, wind, crystalfly] of [['en', /lyre/i, /wind/i, /Anemo Crystalfly/], ['zh', /竖琴/, /风/, /风晶蝶/]]) {
+  const text = companions.venti[locale];
+  assert.match(text.tea, lyre);
+  assert.match(text.restHint, lyre);
+  assert.match(text.poseWorking, wind);
+  assert.match(text.commandHint, crystalfly);
+  const labels = locale === 'en' ? ['1 Anemo Crystalfly', '2 Anemo Crystalflies', '3 Anemo Crystalflies'] : ['一只风晶蝶', '两只风晶蝶', '三只风晶蝶'];
+  assert.deepEqual([text.stele1, text.stele2, text.stele3], labels);
+  for (const key of ['workingLine','waitingLine','doneLine','errorLine']) assert.ok(text[key]);
+  for (const id of ['xiao', 'venti', 'aether', 'lumine']) {
+    for (const key of ['poseIdle','poseTea','poseSleep','poseWave','poseWorking','poseWaiting','poseDone','poseError']) {
+      assert.ok(companions[id][locale][key], `${locale}.${id}.${key}`);
+    }
+  }
 }
 for (const id of characters) {
   assert.deepEqual(Object.keys(companions[id].en).sort(), Object.keys(companions[id].zh).sort(), id);
@@ -155,7 +248,7 @@ assert.equal(normalize({ companion: 'nope' }).companion, 'zhongli');
 assert.equal(normalize({}).companion, 'zhongli');
 const petPrefs = makeRuntime({ [KEY]: JSON.stringify({ companion: 'xiao', walk: true, motion: false }) });
 assert.equal(petPrefs.hooks.snapshot().state.companion, 'xiao');
-for (const companion of ['ayaka','zhongli','xiao']) {
+for (const companion of characters) {
   petPrefs.hooks.choose({ ...petPrefs.hooks.snapshot().state, companion });
   const saved = JSON.parse(petPrefs.values.get(KEY));
   assert.equal(saved.companion, companion);
@@ -213,7 +306,7 @@ assert.equal(petActivity('a','idle',2,{id:'other',phase:'idle',name:'done'}),'co
 assert.equal(petActivity('a','idle',2,{id:'a',phase:'idle',name:'done'}),'done');
 assert.equal(petActivity('a','error',2,{id:'a',phase:'error',name:'error'}),'error');
 assert.equal(reaction(previous,'a','working'),null);
-console.log('PASS: seven glass zones, presets, migration, sidebar styles, bilingual keys, three companions with matching en/zh keys, 156 pose variants, replay, nested subagent counts, status priority and session isolation.');
+console.log('PASS: seven glass zones, presets, migration, sidebar styles, bilingual keys, six companions with matching en/zh keys, 312 pose checks, replay, nested subagent counts, status priority and session isolation.');
 assert.deepEqual(app.entries.map(e => e.config.name), ['plugins.bundle.config', 'shell.overlay','main','sidebar.panellist']);
 assert.equal(app.entries[2].config.key,app.entries[3].config.id);
 assert.equal(app.entries[3].config.order, Number.MAX_SAFE_INTEGER);

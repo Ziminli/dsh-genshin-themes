@@ -27,6 +27,8 @@ window.__ModuleLoader__.load({
         poseIdle: 'Idle', poseTea: 'Tea break', poseSleep: 'Sleeping', poseWalk: 'Walking', poseHeld: 'Dragging', poseWave: 'Greeting', poseWorking: 'Working', poseWaiting: 'Awaiting input', poseDone: 'Turn ended', poseError: 'Error',
         reduced: 'Your system’s reduced-motion setting pauses animation and walking. You can still preview each pose.',
         walk: 'Take a walk', stay: 'Stay here', quests: 'Quest-style workspace sidebar',
+        followColor: 'Match quest list to region color', regionColor: 'Region color', resetColor: 'Reset this color',
+        recentColors: 'Recent colors',
         workingLine: 'Work is underway.', waitingLine: 'Your input is needed.', doneLine: 'The turn has ended.', errorLine: 'Something went wrong. Check the conversation.',
         title: 'Genshin Themes', nation: 'Region', off: 'Harness default', ambient: 'Atmosphere', subtle: 'Subtle', intensity: 'Palette',
         hint: 'Choose a region for its landscape and colors. Harness Settings controls light, dark and system appearance. Choices and images stay in this browser.',
@@ -54,6 +56,8 @@ window.__ModuleLoader__.load({
         poseIdle: '静候', poseTea: '品茶', poseSleep: '小憩', poseWalk: '散步', poseHeld: '拖动', poseWave: '致意', poseWorking: '工作中', poseWaiting: '等待确认', poseDone: '本轮结束', poseError: '出错',
         reduced: '系统已启用减少动态效果，动画和散步已暂停，仍可预览各个姿势。',
         walk: '散步', stay: '原地休息', quests: '任务式工作区侧栏',
+        followColor: '任务列表跟随地区主题色', regionColor: '地区主题色', resetColor: '恢复本地区默认色',
+        recentColors: '最近使用的颜色',
         workingLine: '正在处理。', waitingLine: '有事待你确认。', doneLine: '本轮已结束。', errorLine: '出了点状况，请查看对话。',
         title: '原神主题', nation: '地区', off: 'Harness 默认', ambient: '地区氛围', subtle: '轻盈底色', intensity: '配色',
         hint: '选择地区，启用对应风景插画与配色。明亮、深色与跟随系统仍由 Harness 设置控制；选择和图片只保存在当前浏览器。',
@@ -112,11 +116,79 @@ window.__ModuleLoader__.load({
           poseWorking: '持枪戒备', poseWaiting: '流光蝶', poseDone: '行礼', poseError: '夜叉面具',
           stele1: '一柄玉枪', stele2: '两柄玉枪', stele3: '三柄玉枪', commandHint: '每名运行中的子代理会让魈召出一柄玉枪，最多三柄。' },
       },
+      venti: {
+        en: { name: 'Venti', showPet: 'Show Venti', tap: 'Greet Venti',
+          petHint: 'Venti · Drag or use arrow keys to move. Click for actions.',
+          idleLine: 'Hear that? The breeze is humming a new tune.', teaLine: 'I’ll play the lyre. You can hum along!', waveLine: 'There you are! I saved you a verse.',
+          restHint: 'Turn off walking, close the menu and move the pointer away. After 8 idle seconds, Venti will play his lyre. He reacts to session status, not message content.',
+          tea: 'Play the lyre', poseIdle: 'In the breeze', poseTea: 'Lyre', poseSleep: 'Nap', poseWave: 'Greeting',
+          poseWorking: 'Call the wind', poseWaiting: 'Waiting for input', poseDone: 'Final note', poseError: 'Missed note',
+          workingLine: 'The wind is picking up. Work is underway.', waitingLine: 'Your cue! I’m waiting for your input.', doneLine: 'That’s the last note of this turn.', errorLine: 'Something went off key. Check the conversation for the error.',
+          stele1: '1 Anemo Crystalfly', stele2: '2 Anemo Crystalflies', stele3: '3 Anemo Crystalflies', commandHint: 'Venti calls one Anemo Crystalfly per running subagent, up to three.' },
+        zh: { name: '温迪', showPet: '显示温迪', tap: '向温迪打招呼',
+          petHint: '温迪 · 拖动或按方向键移动，点击互动。',
+          idleLine: '听，风又在哼一首新曲子呢。', teaLine: '我来弹琴，你跟着哼，好不好？', waveLine: '你来啦！特意给你留了一句诗。',
+          restHint: '关闭散步，收起菜单并移开鼠标。静候 8 秒后，温迪会弹奏竖琴。他只响应会话状态，不读取消息内容。',
+          tea: '弹奏竖琴', poseIdle: '听风', poseTea: '弹琴', poseSleep: '小憩', poseWave: '致意',
+          poseWorking: '唤风', poseWaiting: '等你回应', poseDone: '尾音', poseError: '走调',
+          workingLine: '起风啦，正在处理呢。', waitingLine: '轮到你啦，等你回应哦。', doneLine: '本轮的最后一个音符落下啦。', errorLine: '哎呀，走调了。请查看对话里的错误信息。',
+          stele1: '一只风晶蝶', stele2: '两只风晶蝶', stele3: '三只风晶蝶', commandHint: '每名运行中的子代理会让温迪召来一只风晶蝶，最多三只。' },
+      },
+      aether: {
+        en: { name: 'Aether', showPet: 'Show Aether', tap: 'Greet Aether',
+          petHint: 'Aether · Drag or use arrow keys to move. Click for actions.',
+          idleLine: 'Where should we go next?', teaLine: 'How about a round of cards?', waveLine: 'Ready to set out?',
+          restHint: 'Turn off walking, close the menu and move the pointer away. After 8 idle seconds, Aether will play cards. He reacts to session status, not message content.',
+          tea: 'Play cards', poseIdle: 'At rest', poseTea: 'Cards', poseSleep: 'Nap', poseWave: 'Greeting',
+          poseWorking: 'Map a route', poseWaiting: 'Waiting for input', poseDone: 'Turn ended', poseError: 'Wrong turn',
+          workingLine: 'I’m marking our route on the map.', waitingLine: 'Which way? I’m waiting for your input.', doneLine: 'That’s the end of this leg of the journey.', errorLine: 'We took a wrong turn. Check the conversation for the error.',
+          stele1: '1 golden star', stele2: '2 golden stars', stele3: '3 golden stars', commandHint: 'Aether summons one golden star per running subagent, up to three.' },
+        zh: { name: '空', showPet: '显示空', tap: '向空打招呼',
+          petHint: '空 · 拖动或按方向键移动，点击互动。',
+          idleLine: '下一站去哪儿呢？', teaLine: '休息一下，来打局牌吧？', waveLine: '准备好出发了吗？',
+          restHint: '关闭散步，收起菜单并移开鼠标。静候 8 秒后，空会打牌。他只响应会话状态，不读取消息内容。',
+          tea: '打牌', poseIdle: '旅途暂歇', poseTea: '打牌', poseSleep: '小憩', poseWave: '致意',
+          poseWorking: '规划路线', poseWaiting: '等你回应', poseDone: '本轮结束', poseError: '迷路',
+          workingLine: '我正在地图上标出路线。', waitingLine: '往哪儿走？等你来决定。', doneLine: '这段旅程告一段落了。', errorLine: '走错路了。请查看对话里的错误信息。',
+          stele1: '一颗金星', stele2: '两颗金星', stele3: '三颗金星', commandHint: '每名运行中的子代理会让空召出一颗金星，最多三颗。' },
+      },
+      lumine: {
+        en: { name: 'Lumine', showPet: 'Show Lumine', tap: 'Greet Lumine',
+          petHint: 'Lumine · Drag or use arrow keys to move. Click for actions.',
+          idleLine: 'We can watch the stars from here.', teaLine: 'This scent reminds me of home.', waveLine: 'Come see what I found!',
+          restHint: 'Turn off walking, close the menu and move the pointer away. After 8 idle seconds, Lumine will smell a flower. She reacts to session status, not message content.',
+          tea: 'Smell a flower', poseIdle: 'At rest', poseTea: 'Smell a flower', poseSleep: 'Nap', poseWave: 'Greeting',
+          poseWorking: 'Trace a constellation', poseWaiting: 'Waiting for input', poseDone: 'Turn ended', poseError: 'Lost star',
+          workingLine: 'I’m tracing a path between the stars.', waitingLine: 'Which star comes next? I’m waiting for your input.', doneLine: 'That’s the last star for this turn.', errorLine: 'A star went missing. Check the conversation for the error.',
+          stele1: '1 Inteyvat', stele2: '2 Inteyvats', stele3: '3 Inteyvats', commandHint: 'Lumine summons one Inteyvat per running subagent, up to three.' },
+        zh: { name: '荧', showPet: '显示荧', tap: '向荧打招呼',
+          petHint: '荧 · 拖动或按方向键移动，点击互动。',
+          idleLine: '这里正适合看星星呢。', teaLine: '这花香，让我想起了故乡。', waveLine: '快来看看我发现了什么！',
+          restHint: '关闭散步，收起菜单并移开鼠标。静候 8 秒后，荧会闻花香。她只响应会话状态，不读取消息内容。',
+          tea: '闻花香', poseIdle: '旅途暂歇', poseTea: '闻花香', poseSleep: '小憩', poseWave: '致意',
+          poseWorking: '勾勒星座', poseWaiting: '等你回应', poseDone: '本轮结束', poseError: '星光失落',
+          workingLine: '我正在把星星连成星座。', waitingLine: '接下来是哪颗星？等你回应。', doneLine: '这是本轮的最后一颗星。', errorLine: '有颗星不见了。请查看对话里的错误信息。',
+          stele1: '一朵因提瓦特花', stele2: '两朵因提瓦特花', stele3: '三朵因提瓦特花', commandHint: '每名运行中的子代理会让荧召出一朵因提瓦特花，最多三朵。' },
+      },
     };
+    function validColor(color) { return typeof color === 'string' && /^#[a-f\d]{6}$/i.test(color); }
     function normalize(value) {
       // Only `paintedRegions` represented explicit choices in the old format.
       const scenes = {};
+      const colors = {};
+      const recentColors = {};
       for (const { id } of NATIONS) {
+        const color = value?.colors?.[id];
+        if (validColor(color)) colors[id] = color.toUpperCase();
+        const saved = value?.recentColors?.[id];
+        if (Array.isArray(saved)) {
+          const previous = new Set();
+          for (const entry of saved) {
+            if (validColor(entry) && entry.toUpperCase() !== colors[id]) previous.add(entry.toUpperCase());
+            if (previous.size === 5) break;
+          }
+          if (previous.size) recentColors[id] = [...previous];
+        }
         const painted = Array.isArray(value?.paintedRegions) && value.paintedRegions.includes(id);
         const style = value?.scenes?.[id] ?? (painted ? 'painted' : 'standard1');
         if (typeof style === 'string' && style !== 'standard1' && Object.hasOwn(ART[id], style)) scenes[id] = style;
@@ -126,6 +198,7 @@ window.__ModuleLoader__.load({
         intensity: ['subtle', 'accent'].includes(value?.intensity) ? 'subtle' : 'ambient',
         background: ['preset', 'custom', 'none'].includes(value?.background) ? value.background : 'preset',
         scenes,
+        colors, recentColors, followColor: value?.followColor === true,
         glass: normalizeGlass(value),
         walk: value?.walk === true,
         quests: value?.quests !== false,
@@ -168,8 +241,41 @@ window.__ModuleLoader__.load({
         if (canvas) canvas.width = canvas.height = 0;
       }
     }
+    const rgb = hex => hex.slice(1).match(/../g).map(part => parseInt(part, 16));
+    function mix(base, hue, amount) {
+      const target = rgb(hue);
+      return '#' + rgb(base).map((v, i) => Math.round(v + (target[i] - v) * amount).toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+    function luminance(hex) {
+      const [r,g,b] = rgb(hex).map(v => v <= 10 ? v/3294.6 : ((v/255 + .055)/1.055)**2.4);
+      return .2126*r + .7152*g + .0722*b;
+    }
+    function palette(state) {
+      const preset = NATIONS.find(n => n.id === state.nation);
+      if (!preset) return null;
+      const custom = state.colors[preset.id];
+      const result = { ...preset };
+      // Bound surface brightness independently of the user-selected hue.
+      const light = custom || preset.brand[0], dark = custom || preset.brand[1];
+      result.accent = [light, dark];
+      for (let i = 0; i < 2; i++) {
+        const original = result.accent[i];
+        for (let step = 1; step <= 20 && (i ? luminance(result.accent[i]) < .54 : luminance(result.accent[i]) > .10); step++) {
+          result.accent[i] = mix(original, i ? '#FFFFFF' : '#000000', step / 20);
+        }
+      }
+      for (const [key, amount, darkAmount] of [['base',.105,.10], ['sidebar',.145,.16], ['surface',.05,.18], ['nested',.15,.23], ['border',.32,.42]]) {
+        const paper = custom ? '#FFFFFF' : preset[key][0];
+        let day = mix(paper, light, custom ? amount : amount * .58);
+        if (key !== 'border') while (luminance(day) < .735) day = mix(day, '#FFFFFF', .1);
+        let night = custom ? mix('#12151C', dark, darkAmount) : preset[key][1];
+        if (key !== 'border') while (luminance(night) > .072) night = mix(night, '#000000', .1);
+        result[key] = [day, night];
+      }
+      return result;
+    }
     function tokensFor(state) {
-      const nation = NATIONS.find(n => n.id === state.nation);
+      const nation = palette(state);
       if (!nation) return null;
       const pair = values => ({ light: values[0], dark: values[1] });
       const tokens = { '--dsw-alias-bg-base': pair(nation.base), '--dsw-specific-sidebar-fill': pair(nation.sidebar) };
@@ -214,7 +320,8 @@ window.__ModuleLoader__.load({
         };
         const apply = next => {
           // Dragging a slider must not re-register the global palette on every tick.
-          if (state.nation === next.nation && state.intensity === next.intensity) { state = next; return; }
+          if (state.nation === next.nation && state.intensity === next.intensity &&
+              state.colors[state.nation] === next.colors[next.nation]) { state = next; return; }
           const tokens = tokensFor(next);
           if (tokens) removeLayer = ctx.theme.overrideTokens(SOURCE, tokens);
           else { removeLayer(); removeLayer = () => {}; }
@@ -243,6 +350,10 @@ window.__ModuleLoader__.load({
           publish();
         };
         const reset = () => { imageGeneration++; imageStatus = ''; choose(defaults); };
+        const setColor = (id, color) => choose({
+          ...state, colors: { ...state.colors, [id]: color },
+          recentColors: { ...state.recentColors, [id]: [state.colors[id], ...(state.recentColors[id] || [])] },
+        });
         const styleFor = current => current.scenes[current.nation] ?? 'standard1';
         const selectStyle = style => {
           if (state.nation === 'off' || !Object.hasOwn(ART[state.nation], style)) return;
@@ -349,15 +460,41 @@ window.__ModuleLoader__.load({
                 active !== 'off' && value.state.background !== 'preset' && h('button', { className: 'tt-button', type: 'button', onClick: () => selectScenery('preset') }, t('enableScene')))));
         }
         __GLASS_CONTROLS__
+        function RegionPicker({ id, color }) {
+          const input = React.useRef(null);
+          // Native `change` commits the picker; React `onChange` also fires while dragging.
+          React.useEffect(() => {
+            const node = input.current;
+            const commit = () => setColor(id, node.value);
+            node.addEventListener('change', commit);
+            return () => node.removeEventListener('change', commit);
+          }, [id]);
+          return h('input', { ref: input, type: 'color', defaultValue: color,
+            style: { cursor: 'pointer', width: 44, height: 30 } });
+        }
         function Settings({ value, section }) {
           const current = value.state;
           const reduced = useReducedMotion();
           const group = React.useId();
           if (section === 'nation') return h(React.Fragment, null,
             h(Journal, { value }),
+            current.nation !== 'off' && h('div', { className: 'tt-controls' },
+              h('label', { className: 'tt-controls' }, t('regionColor'), h(RegionPicker, {
+                key: current.nation + (current.colors[current.nation] || value.scheme), id: current.nation,
+                color: current.colors[current.nation] || NATIONS.find(n => n.id === current.nation).brand[Number(value.scheme === 'dark')],
+              })), h('button', { type: 'button', className: 'tt-button', disabled: !current.colors[current.nation],
+                onClick: () => setColor(current.nation, null) }, t('resetColor')),
+              current.recentColors[current.nation] && h('div', { className: 'tt-controls', role: 'group', 'aria-label': t('recentColors') },
+                h('span', { className: 'tt-muted' }, t('recentColors')),
+                ...current.recentColors[current.nation].map(color => h('button', {
+                  key: color, type: 'button', title: color, 'aria-label': `${t('regionColor')} ${color}`,
+                  style: { backgroundColor: color, border: '1px solid var(--dsw-alias-border-l2)', borderRadius: '50%', width: 24, height: 24, padding: 0, cursor: 'pointer' },
+                  onClick: () => setColor(current.nation, color),
+                })))),
             h('div', { className: 'tt-controls' },
               h('label', null, t('intensity'), ' ', h('select', { className: 'tt-select', value: current.intensity, onChange: e => choose({ ...state, intensity: e.target.value }) }, h('option', { value: 'ambient' }, t('ambient')), h('option', { value: 'subtle' }, t('subtle')))),
-              h('label', null, h('input', { className: 'tt-check', type: 'checkbox', checked: current.quests, onChange: e => choose({ ...state, quests: e.target.checked }) }), ' ', t('quests'))),
+              h('label', null, h('input', { className: 'tt-check', type: 'checkbox', checked: current.quests, onChange: e => choose({ ...state, quests: e.target.checked }) }), ' ', t('quests')),
+              h('label', null, h('input', { className: 'tt-check', type: 'checkbox', disabled: !current.quests || current.nation === 'off', checked: current.followColor, onChange: e => choose({ ...state, followColor: e.target.checked }) }), ' ', t('followColor'))),
             h('div', { className: 'tt-controls' }, h('button', { type: 'button', className: 'tt-button', onClick: reset }, t('restore'))));
           if (section === 'glassTitle') return h(React.Fragment, null,
             h('div', { className: 'tt-controls' },
@@ -482,7 +619,8 @@ window.__ModuleLoader__.load({
           const current = value.state;
           const [section, setSection] = React.useState('nation');
           if (view === 'summary') return h('span', null, current.nation === 'off' ? t('off') : nt(current.nation));
-          return h('section', { className: 'tt-panel', style: { colorScheme: value.scheme }, 'aria-label': t('title') }, h('style', null, css),
+          const accent = palette(current)?.accent[Number(value.scheme === 'dark')];
+          return h('section', { className: 'tt-panel', style: { colorScheme: value.scheme, '--tt-gold': accent }, 'aria-label': t('title') }, h('style', null, css),
             h('div', { className: 'tt-head' }, h(standalone ? 'h1' : 'h3', null, t('title')),
               standalone && h('button', { type: 'button', className: 'tt-button', onClick: () => ctx.layout.selectPanel(null) }, '← ', t('back'))),
             h('div', { className: 'tt-sections', role: 'group', 'aria-label': t('settings') },
