@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](../README.zh-CN.md)
 
-[Zhongli · 钟离](#zhongli) · [Kamisato Ayaka · 神里绫华](#ayaka) · [Xiao · 魈](#xiao) · [Venti · 温迪](#venti) · [Aether · 空](#aether) · [Lumine · 荧](#lumine)
+[Zhongli · 钟离](#zhongli) · [Kamisato Ayaka · 神里绫华](#ayaka) · [Xiao · 魈](#xiao) · [Venti · 温迪](#venti) · [Aether · 空](#aether) · [Lumine · 荧](#lumine) · [Raiden Shogun (Ei) · 雷电将军（影）](#raiden) · [Ganyu · 甘雨](#ganyu) · [Diluc · 迪卢克](#diluc) · [Paimon · 派蒙](#paimon)
 
 These previews loop. In chat, each summon plays once. The last column represents three or more active subagents.
 
@@ -135,3 +135,91 @@ These previews loop. In chat, each summon plays once. The last column represents
 | ![1](gifs/lumine/command1.gif) | ![2](gifs/lumine/command2.gif) | ![3+](gifs/lumine/command3.gif) |
 
 [Walking right · 向右散步](gifs/lumine/walk-right.gif)
+
+<a id="raiden"></a>
+
+## Raiden Shogun (Ei) · 雷电将军（影）
+
+[Full animation sheet · 完整动作总览](raiden-gallery.gif)
+
+| Idle 静候 | Eat tricolor dango 吃三彩团子 | Nap 小憩 | Walk 散步 | Drag 拖动 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Idle 静候](gifs/raiden/idle.gif) | ![Eat tricolor dango 吃三彩团子](gifs/raiden/tea.gif) | ![Nap 小憩](gifs/raiden/sleep.gif) | ![Walk 散步](gifs/raiden/walk.gif) | ![Drag 拖动](gifs/raiden/held.gif) |
+
+| Wave 挥手致意 | Meditate with the Electro eye 雷眼冥想 | Waiting 等待 | Bow 鞠躬致意 | Fading spark 电光渐熄 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Wave 挥手致意](gifs/raiden/wave.gif) | ![Meditate with the Electro eye 雷眼冥想](gifs/raiden/working.gif) | ![Waiting 等待](gifs/raiden/waiting.gif) | ![Bow 鞠躬致意](gifs/raiden/done.gif) | ![Fading spark 电光渐熄](gifs/raiden/error.gif) |
+
+**Electro sigils · 雷印**
+
+| 1 | 2 | 3+ |
+|:---:|:---:|:---:|
+| ![1](gifs/raiden/command1.gif) | ![2](gifs/raiden/command2.gif) | ![3+](gifs/raiden/command3.gif) |
+
+[Walking right · 向右散步](gifs/raiden/walk-right.gif)
+
+<a id="ganyu"></a>
+
+## Ganyu · 甘雨
+
+[Full animation sheet · 完整动作总览](ganyu-gallery.gif)
+
+| Idle 静候 | Enjoy Qingxin flowers 品尝清心 | Nap 小憩 | Walk 散步 | Drag 拖动 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Idle 静候](gifs/ganyu/idle.gif) | ![Enjoy Qingxin flowers 品尝清心](gifs/ganyu/tea.gif) | ![Nap 小憩](gifs/ganyu/sleep.gif) | ![Walk 散步](gifs/ganyu/walk.gif) | ![Drag 拖动](gifs/ganyu/held.gif) |
+
+| Wave 挥手致意 | Write in a ledger 填写账簿 | Waiting 等待 | Bow 鞠躬致意 | Missed deadline 错过期限 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Wave 挥手致意](gifs/ganyu/wave.gif) | ![Write in a ledger 填写账簿](gifs/ganyu/working.gif) | ![Waiting 等待](gifs/ganyu/waiting.gif) | ![Bow 鞠躬致意](gifs/ganyu/done.gif) | ![Missed deadline 错过期限](gifs/ganyu/error.gif) |
+
+**Ice Lotuses · 冰莲**
+
+| 1 | 2 | 3+ |
+|:---:|:---:|:---:|
+| ![1](gifs/ganyu/command1.gif) | ![2](gifs/ganyu/command2.gif) | ![3+](gifs/ganyu/command3.gif) |
+
+[Walking right · 向右散步](gifs/ganyu/walk-right.gif)
+
+<a id="diluc"></a>
+
+## Diluc · 迪卢克
+
+[Full animation sheet · 完整动作总览](diluc-gallery.gif)
+
+| Idle 静候 | Drink grape juice 喝葡萄汁 | Nap 小憩 | Walk 散步 | Drag 拖动 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Idle 静候](gifs/diluc/idle.gif) | ![Drink grape juice 喝葡萄汁](gifs/diluc/tea.gif) | ![Nap 小憩](gifs/diluc/sleep.gif) | ![Walk 散步](gifs/diluc/walk.gif) | ![Drag 拖动](gifs/diluc/held.gif) |
+
+| Nod 点头致意 | Falcon on glove 猎鹰停在手套上 | Waiting 等待 | Bow 鞠躬致意 | Dying embers 余烬渐熄 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Nod 点头致意](gifs/diluc/wave.gif) | ![Falcon on glove 猎鹰停在手套上](gifs/diluc/working.gif) | ![Waiting 等待](gifs/diluc/waiting.gif) | ![Bow 鞠躬致意](gifs/diluc/done.gif) | ![Dying embers 余烬渐熄](gifs/diluc/error.gif) |
+
+**Pyro flames · 火焰**
+
+| 1 | 2 | 3+ |
+|:---:|:---:|:---:|
+| ![1](gifs/diluc/command1.gif) | ![2](gifs/diluc/command2.gif) | ![3+](gifs/diluc/command3.gif) |
+
+[Walking right · 向右散步](gifs/diluc/walk-right.gif)
+
+<a id="paimon"></a>
+
+## Paimon · 派蒙
+
+[Full animation sheet · 完整动作总览](paimon-gallery.gif)
+
+| Hover 悬停 | Eat a honey roast 吃蜜酱胡萝卜煎肉 | Nap 小憩 | Fly 飞行 | Drag 拖动 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Hover 悬停](gifs/paimon/idle.gif) | ![Eat a honey roast 吃蜜酱胡萝卜煎肉](gifs/paimon/tea.gif) | ![Nap 小憩](gifs/paimon/sleep.gif) | ![Fly 飞行](gifs/paimon/walk.gif) | ![Drag 拖动](gifs/paimon/held.gif) |
+
+| Wave 挥手致意 | Chart a constellation 绘制星座图 | Waiting 等待 | Bow 鞠躬致意 | Fading stars 星光渐暗 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Wave 挥手致意](gifs/paimon/wave.gif) | ![Chart a constellation 绘制星座图](gifs/paimon/working.gif) | ![Waiting 等待](gifs/paimon/waiting.gif) | ![Cheer 欢呼庆祝](gifs/paimon/done.gif) | ![Feeling sad 难过](gifs/paimon/error.gif) |
+
+**Guiding stars · 引路星**
+
+| 1 | 2 | 3+ |
+|:---:|:---:|:---:|
+| ![1](gifs/paimon/command1.gif) | ![2](gifs/paimon/command2.gif) | ![3+](gifs/paimon/command3.gif) |
+
+[Flying right · 向右飞行](gifs/paimon/walk-right.gif)

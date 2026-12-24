@@ -200,12 +200,20 @@ for (const character of Object.keys(motions)) {
   }
 }
 assert.deepEqual(Object.keys(dictionaries.en).sort(), Object.keys(dictionaries.zh).sort());
-assert.deepEqual([...characters], ['ayaka', 'zhongli', 'xiao', 'venti', 'aether', 'lumine']);
+assert.deepEqual([...characters], ['ayaka', 'zhongli', 'xiao', 'venti', 'aether', 'lumine', 'raiden', 'ganyu', 'diluc', 'paimon']);
 assert.deepEqual(Object.keys(motions).sort(), [...characters].sort());
 assert.deepEqual(Object.keys(companions).sort(), [...characters].sort());
 for (const [id, locale, name, action, work, labels] of [
   ['aether', 'en', 'Aether', /play cards/i, /map a route/i, ['1 golden star', '2 golden stars', '3 golden stars']],
   ['aether', 'zh', '空', /打牌/, /规划路线/, ['一颗金星', '两颗金星', '三颗金星']],
+  ['raiden', 'en', 'Raiden Shogun (Ei)', /eat tricolor dango/i, /meditate.*Electro eye/i, ['1 Electro sigil', '2 Electro sigils', '3 Electro sigils']],
+  ['raiden', 'zh', '雷电将军（影）', /吃三彩团子/, /雷眼.*冥想/, ['一枚雷印', '两枚雷印', '三枚雷印']],
+  ['ganyu', 'en', 'Ganyu', /enjoy Qingxin flowers/i, /write in a ledger/i, ['1 Ice Lotus', '2 Ice Lotuses', '3 Ice Lotuses']],
+  ['ganyu', 'zh', '甘雨', /品尝清心/, /填写账簿/, ['一朵冰莲', '两朵冰莲', '三朵冰莲']],
+  ['diluc', 'en', 'Diluc', /drink grape juice/i, /falcon on glove/i, ['1 Pyro flame', '2 Pyro flames', '3 Pyro flames']],
+  ['diluc', 'zh', '迪卢克', /喝葡萄汁/, /猎鹰停在手套上/, ['一簇火焰', '两簇火焰', '三簇火焰']],
+  ['paimon', 'en', 'Paimon', /eat a honey roast/i, /chart a constellation/i, ['1 guiding star', '2 guiding stars', '3 guiding stars']],
+  ['paimon', 'zh', '派蒙', /吃蜜酱胡萝卜煎肉/, /绘制星座图/, ['一颗引路星', '两颗引路星', '三颗引路星']],
   ['lumine', 'en', 'Lumine', /smell a flower/i, /constellation/i, ['1 Inteyvat', '2 Inteyvats', '3 Inteyvats']],
   ['lumine', 'zh', '荧', /闻花香/, /星座/, ['一朵因提瓦特花', '两朵因提瓦特花', '三朵因提瓦特花']],
 ]) {
@@ -217,6 +225,9 @@ for (const [id, locale, name, action, work, labels] of [
   assert.deepEqual([text.stele1, text.stele2, text.stele3], labels);
   assert.ok(text.commandHint.includes(labels[0].slice(2)));
   for (const key of ['workingLine','waitingLine','doneLine','errorLine']) assert.ok(text[key]);
+}
+for (const [locale, flight] of [['en', /fly|flight/i], ['zh', /飞行/]]) {
+  for (const key of ['walk', 'poseWalk', 'paused', 'reduced', 'restHint']) assert.match(companions.paimon[locale][key], flight);
 }
 assert.match(companions.xiao.en.tea, /almond tofu/i);
 assert.match(companions.xiao.zh.tea, /杏仁豆腐/);
@@ -231,7 +242,7 @@ for (const [locale, lyre, wind, crystalfly] of [['en', /lyre/i, /wind/i, /Anemo 
   const labels = locale === 'en' ? ['1 Anemo Crystalfly', '2 Anemo Crystalflies', '3 Anemo Crystalflies'] : ['一只风晶蝶', '两只风晶蝶', '三只风晶蝶'];
   assert.deepEqual([text.stele1, text.stele2, text.stele3], labels);
   for (const key of ['workingLine','waitingLine','doneLine','errorLine']) assert.ok(text[key]);
-  for (const id of ['xiao', 'venti', 'aether', 'lumine']) {
+  for (const id of ['xiao', 'venti', 'aether', 'lumine', 'raiden', 'ganyu', 'diluc', 'paimon']) {
     for (const key of ['poseIdle','poseTea','poseSleep','poseWave','poseWorking','poseWaiting','poseDone','poseError']) {
       assert.ok(companions[id][locale][key], `${locale}.${id}.${key}`);
     }
@@ -306,7 +317,7 @@ assert.equal(petActivity('a','idle',2,{id:'other',phase:'idle',name:'done'}),'co
 assert.equal(petActivity('a','idle',2,{id:'a',phase:'idle',name:'done'}),'done');
 assert.equal(petActivity('a','error',2,{id:'a',phase:'error',name:'error'}),'error');
 assert.equal(reaction(previous,'a','working'),null);
-console.log('PASS: seven glass zones, presets, migration, sidebar styles, bilingual keys, six companions with matching en/zh keys, 312 pose checks, replay, nested subagent counts, status priority and session isolation.');
+console.log('PASS: seven glass zones, presets, migration, sidebar styles, bilingual keys, ten companions with matching en/zh keys, 520 pose checks, replay, nested subagent counts, status priority and session isolation.');
 assert.deepEqual(app.entries.map(e => e.config.name), ['plugins.bundle.config', 'shell.overlay','main','sidebar.panellist']);
 assert.equal(app.entries[2].config.key,app.entries[3].config.id);
 assert.equal(app.entries[3].config.order, Number.MAX_SAFE_INTEGER);

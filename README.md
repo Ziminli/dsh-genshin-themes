@@ -52,6 +52,10 @@ Choose a companion independently of your region. They react to session status wi
 | ![Venti](docs/gifs/venti/idle.gif) | [Venti](docs/companions.md#venti) | Anemo Crystalflies | [Animation sheet](docs/venti-gallery.gif) |
 | ![Aether](docs/gifs/aether/idle.gif) | [Aether](docs/companions.md#aether) | Golden stars | [Animation sheet](docs/aether-gallery.gif) |
 | ![Lumine](docs/gifs/lumine/idle.gif) | [Lumine](docs/companions.md#lumine) | Inteyvats | [Animation sheet](docs/lumine-gallery.gif) |
+| ![Raiden Shogun (Ei)](docs/gifs/raiden/idle.gif) | [Raiden Shogun (Ei)](docs/companions.md#raiden) | Electro sigils | [Animation sheet](docs/raiden-gallery.gif) |
+| ![Ganyu](docs/gifs/ganyu/idle.gif) | [Ganyu](docs/companions.md#ganyu) | Ice Lotuses | [Animation sheet](docs/ganyu-gallery.gif) |
+| ![Diluc](docs/gifs/diluc/idle.gif) | [Diluc](docs/companions.md#diluc) | Pyro flames | [Animation sheet](docs/diluc-gallery.gif) |
+| ![Paimon](docs/gifs/paimon/idle.gif) | [Paimon](docs/companions.md#paimon) | Guiding stars | [Animation sheet](docs/paimon-gallery.gif) |
 
 ## Usage
 
@@ -80,8 +84,12 @@ For a sharp landscape, set **Wallpaper → Blur** to **0 px**. If text blends in
 - In **Companion**, select a character. Drag to move, or focus the companion and use the arrow keys. Hold **Shift** for larger steps. Click for a greeting, a break or **Take a walk**. Choose **Stay here** to stop walking.
 - Venti calls the wind while working. Click him and choose **Play the lyre** for a silent break, or turn off walking, close the menu and move the pointer away for eight idle seconds.
 - Aether maps a route while working. Lumine traces a constellation. Click Aether to **Play cards** or Lumine to **Smell a flower**.
+- Ei meditates beneath the Electro eye while working. Click her and choose **Eat tricolor dango** for a break.
+- Paimon charts a constellation while working. Choose **Take flight** to let her fly or **Eat a honey roast** for a break.
+- Diluc works with a falcon perched on his glove. Click him and choose **Drink grape juice** for a break.
+- Ganyu writes in a ledger while working. Click her and choose **Enjoy Qingxin flowers** for a break.
 - Select a count under **Direct subagents** to preview the effect without starting agents. One object represents one active subagent; three means three or more. Waiting, turn end and errors take priority. A turn ending does not imply success.
-- Turning off **Animation** or enabling system reduced motion stops walking and uses still poses.
+- Turning off **Animation** or enabling system reduced motion stops walking or flying and uses still poses.
 
 ### Personal pictures and reset
 

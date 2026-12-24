@@ -52,6 +52,10 @@
 | ![温迪](docs/gifs/venti/idle.gif) | [温迪](docs/companions.md#venti) | 风晶蝶 | [动作总览](docs/venti-gallery.gif) |
 | ![空](docs/gifs/aether/idle.gif) | [空](docs/companions.md#aether) | 金星 | [动作总览](docs/aether-gallery.gif) |
 | ![荧](docs/gifs/lumine/idle.gif) | [荧](docs/companions.md#lumine) | 因提瓦特花 | [动作总览](docs/lumine-gallery.gif) |
+| ![雷电将军（影）](docs/gifs/raiden/idle.gif) | [雷电将军（影）](docs/companions.md#raiden) | 雷印 | [动作总览](docs/raiden-gallery.gif) |
+| ![甘雨](docs/gifs/ganyu/idle.gif) | [甘雨](docs/companions.md#ganyu) | 冰莲 | [动作总览](docs/ganyu-gallery.gif) |
+| ![迪卢克](docs/gifs/diluc/idle.gif) | [迪卢克](docs/companions.md#diluc) | 火焰 | [动作总览](docs/diluc-gallery.gif) |
+| ![派蒙](docs/gifs/paimon/idle.gif) | [派蒙](docs/companions.md#paimon) | 引路星 | [动作总览](docs/paimon-gallery.gif) |
 
 ## 使用指南
 
@@ -80,8 +84,12 @@
 - 在 **同伴** 中选择角色。拖动角色即可移动，也可聚焦后用方向键微调，按住 **Shift** 可增大步长。点击角色可以打招呼、邀请休息或开始 **散步**。选择 **原地休息** 可停止散步。
 - 温迪会在工作时唤风。点击温迪，选择 **弹奏竖琴** 即可欣赏无声的弹琴动画。也可以关闭散步、收起菜单并移开鼠标，空闲 8 秒后他就会自动弹琴。
 - 工作时，空会规划路线，荧会勾勒星座。休息时，点击空可以选择 **打牌**，点击荧可以选择 **闻花香**。
+- 工作时，影会在雷眼下静心冥想。点击她，选择 **吃三彩团子** 即可小歇片刻。
+- 派蒙工作时会绘制星座图。点击她，选择 **飞行** 让她四处飞，或选择 **吃蜜酱胡萝卜煎肉** 让她休息。
+- 迪卢克工作时，猎鹰会停在他的手套上。点击他，选择 **喝葡萄汁** 即可休息片刻。
+- 甘雨工作时会填写账簿。点击她，选择 **品尝清心**，让她休息片刻。
 - 在 **指挥子代理** 中选择数量即可预览，不会启动代理。每件召唤物代表一名运行中的子代理，三件表示三名或更多。等待确认、本轮结束和出错会优先显示。本轮结束不代表任务一定成功。
-- 关闭 **开启动画** 或开启系统的减少动态效果后，同伴会停止散步，改用静态姿势。
+- 关闭 **开启动画** 或开启系统的减少动态效果后，同伴会停止散步或飞行，改用静态姿势。
 
 ### 自定义图片与重置
 

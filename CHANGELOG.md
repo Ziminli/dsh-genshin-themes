@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 — 2026-12-24
+
+- Refined Zhongli and Venti’s walking animations and Aether’s head alignment. Regional wallpapers now lead the market preview gallery.
+
+- Added Paimon with 14 animations and reduced-motion stills. She flies instead of walking, charts a constellation while working and summons up to three guiding stars for active subagents.
+- Added Diluc with 14 animations and reduced-motion stills. A falcon perches on his glove while he works, and he summons up to three Pyro flames for active subagents.
+- Added Ganyu with 14 animations and reduced-motion stills. She writes in a ledger while working and summons up to three Ice Lotuses for active subagents.
+- Added Raiden Shogun (Ei) with 14 animations and reduced-motion stills. She meditates while working and summons up to three Electro sigils for active subagents.
+
 ## 1.1.0 — 2026-12-22
 
 - Added Venti, Aether and Lumine, each with 14 animations and reduced-motion stills.
