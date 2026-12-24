@@ -10,6 +10,8 @@ Bring a little of Teyvat into DeepSeek Harness. Choose a regional palette, frame
 
 ## Install
 
+**Startup warning:** Do not install v1.1.0 or v1.2.0 directly from GitHub commits, tags or automatic source archives. If Market offers a `github:` target, use npm below instead. The source can lack `client.js`, preventing Harness from starting. If affected, use the crash dialog’s backup and disable option, remove the broken copy in Plugins, then install from npm or the attached release `.tgz`. Re-enable any other plugins disabled during recovery.
+
 Open **Plugins → Add plugin** in DeepSeek Harness and enter:
 
 ```text
@@ -105,4 +107,4 @@ The [MIT license](LICENSE) covers original software contributions, not artwork, 
 
 ## Development
 
-Run `node build.mjs`, `node test.mjs` and `node test-runtime.mjs` from the repository root. The build embeds the runtime artwork in the client. The optional `python tools/import-standard.py <folder>` importer requires Pillow. Automated checks do not render the UI; verify colors, glass and motion in Harness.
+Run `node build.mjs` and `npm test` from the repository root. Include the generated root `client.js` and its local WebP assets in Git. Test a clean checkout **before** rebuilding: `node build.mjs --check` rejects missing or stale output. The optional `python tools/import-standard.py <folder>` importer requires Pillow. Automated checks do not render the UI; verify colors, glass and motion in Harness.

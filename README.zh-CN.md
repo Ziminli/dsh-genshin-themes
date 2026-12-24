@@ -10,6 +10,8 @@
 
 ## 安装
 
+**启动风险提示：** 请勿从 GitHub 提交、标签或自动生成的源码压缩包直接安装 v1.1.0 或 v1.2.0。若市场显示 `github:` 安装来源，请改用下方 npm 包。源码可能缺少 `client.js`，导致 Harness 无法启动。若已受影响，可在崩溃窗口选择备份并禁用第三方插件，重启后在插件管理中移除有问题的副本，再安装 npm 包或发行页附带的 `.tgz`。如有其他插件被禁用，请按需重新启用。
+
 在 DeepSeek Harness 中打开 **插件 → 添加插件**，输入：
 
 ```text
@@ -105,4 +107,4 @@
 
 ## 开发
 
-在仓库根目录依次运行 `node build.mjs`、`node test.mjs` 和 `node test-runtime.mjs`。构建时会把运行所需的图片嵌入客户端。可选的壁纸导入工具 `python tools/import-standard.py <folder>` 需要 Pillow。自动化测试不渲染界面，配色、磨砂和动作效果需在 Harness 中检查。
+在仓库根目录运行 `node build.mjs` 和 `npm test`。根目录生成的 `client.js` 及其引用的本地 WebP 素材都需要纳入 Git。全新检出时先运行 `node build.mjs --check`，确认客户端没有遗漏或过期，再进行构建。可选的壁纸导入工具 `python tools/import-standard.py <folder>` 需要 Pillow。自动化测试不渲染界面，配色、磨砂和动作效果需在 Harness 中检查。

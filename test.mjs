@@ -1,8 +1,18 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, access } from 'node:fs/promises';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 const json = async file => JSON.parse(await readFile(new URL(file, import.meta.url), 'utf8'));
 const manifest = await json('./package.json');
+assert.ok(manifest.files.includes('client.js') && manifest.files.includes('assets/**/*.webp'));
+assert.equal(manifest.exports['./client'], './client.js');
+function asset(path, data) {
+  const spec = `${manifest.name}/assets/${path}`;
+  assert.equal(createRequire(import.meta.url).resolve(spec), fileURLToPath(new URL(`./assets/${path}`, import.meta.url)));
+  return `plugins/${spec}?v=${createHash('sha256').update(data).digest('hex').slice(0,16)}`;
+}
 const nations = await json('./palettes.json');
 const source = await readFile(new URL('./client.js', import.meta.url), 'utf8');
 new vm.Script(source);
@@ -69,7 +79,7 @@ for (const character of characters) {
         }
         assert.equal(ms, poseMs[pose], `${character}/${key} duration`);
       }
-      assert.ok(source.includes(`"${key}":"data:image/webp;base64,${data.toString('base64')}"`), `${character}/${key}`);
+      assert.ok(source.includes(`"${key}":"${asset(`motions/${character}/${key}.webp`,data)}"`), `${character}/${key}`);
     }
   }
 }
@@ -144,9 +154,9 @@ for (const n of nations) {
       } else assert.deepEqual([width, height], [3840, 2160], name);
       size ??= [width, height];
       assert.deepEqual([width, height], size, name);
-      styles[style][scheme] = 'data:image/webp;base64,' + data.toString('base64');
+      styles[style][scheme] = asset(`backgrounds/${name}`,data);
     }
   }
-  assert.ok(source.includes(`"${n.id}":${JSON.stringify(styles)}`), `${n.id} embedded wallpaper collections`);
+  assert.ok(source.includes(`"${n.id}":${JSON.stringify(styles)}`), `${n.id} wallpaper collections`);
 }
 console.log(`PASS: ${nations.length} palettes, ${nations.length*2} color modes, ${checks} text contrast checks, native brand preserved, syntax, metadata and resource completeness.`);

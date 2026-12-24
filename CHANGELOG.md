@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 — 2026-12-24
+
+- Fixed a missing client entry that could prevent Harness from starting after a GitHub installation. The client and local WebP assets now ship in Git and npm without requiring install scripts.
+- Added recovery instructions and a clean-checkout packaging test. Replace affected GitHub installs with the npm package or the attached release tarball.
+
 ## 1.2.0 — 2026-12-24
 
 - Refined Zhongli and Venti’s walking animations and Aether’s head alignment. Regional wallpapers now lead the market preview gallery.

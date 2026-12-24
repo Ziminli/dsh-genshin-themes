@@ -1,6 +1,6 @@
 {
   "name": "@lizimin/dsh-genshin-themes",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": "Zimin Li",
   "repository": { "type": "git", "url": "git+https://github.com/Ziminli/dsh-genshin-themes.git" },
   "homepage": "https://github.com/Ziminli/dsh-genshin-themes#readme",
@@ -14,11 +14,12 @@
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
+    "./assets/*.webp": "./assets/*.webp",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md", "README.zh-CN.md", "LICENSE", "CHANGELOG.md"],
-  "scripts": { "build": "node build.mjs", "prepack": "node build.mjs", "test": "node test.mjs && node test-runtime.mjs" },
+  "files": ["index.js", "client.js", "assets/**/*.webp", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md", "README.zh-CN.md", "LICENSE", "CHANGELOG.md"],
+  "scripts": { "build": "node build.mjs", "prepack": "node build.mjs --check", "test": "node build.mjs --check && node test.mjs && node test-runtime.mjs" },
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {

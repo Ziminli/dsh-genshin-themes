@@ -1,0 +1,32 @@
+name: Check unbuilt checkout
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify committed client before any build
+        run: |
+          git ls-files --error-unmatch client.js
+          npm test
+      - name: Check a script-free installation
+        run: |
+          archive=$(npm pack --ignore-scripts --silent --pack-destination "$RUNNER_TEMP")
+          cd "$RUNNER_TEMP"
+          mkdir smoke && cd smoke
+          npm init -y
+          npm install --offline --ignore-scripts --no-audit --no-fund "../$archive"
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const name = '@lizimin/dsh-genshin-themes';
+          const code = fs.readFileSync(require.resolve(name + '/client'), 'utf8');
+          const assets = [...code.matchAll(/plugins\/(.*?)\.webp\?v=[a-f0-9]{16}/g)];
+          assert.ok(assets.length > 0);
+          for (const [, path] of assets) require.resolve(path + '.webp');
+          NODE

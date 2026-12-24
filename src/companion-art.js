@@ -1,5 +1,5 @@
 // Real cutout animation and matching static poses; no timers to advance frames.
-// motions[companion][pose|-still] → WebP data URL, one set per companion.
+// `motions[companion][pose|-still]` points at a local package asset.
 const motions = __MOTIONS__;
 const characters = Object.keys(motions);
 
@@ -20,7 +20,7 @@ function motionKey(character, mood, animate, right) {
 let playback = 0;
 function motionSource(character, key) {
   const url = motions[character][key] ?? motions.zhongli[key];
-  return /^(done|command[123])$/.test(key) ? url.replace(';base64,', ';play=' + (++playback) + ';base64,') : url;
+  return /^(done|command[123])$/.test(key) ? `${url}&play=${++playback}` : url;
 }
 function CompanionArt({ character, mood, animate, right = false }) {
   const key = motionKey(character, mood, animate, right);

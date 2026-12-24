@@ -110,9 +110,9 @@ for (const {id} of JSON.parse(await readFile(new URL('./palettes.json', import.m
     assert.equal(lunar.hooks.styleFor(lunar.hooks.snapshot().state), style);
     const stored = lunar.values.get(KEY);
     const midnight = lunarScene();
-    assert.match(midnight, /^data:image\/webp;base64,/);
+    assert.match(midnight, /^plugins\/@lizimin\/dsh-genshin-themes\/assets\/backgrounds\/.+\.webp\?v=[a-f0-9]{16}$/);
     lunar.hooks.changeScheme('light');
-    assert.match(lunarScene(), /^data:image\/webp;base64,/);
+    assert.match(lunarScene(), /^plugins\/@lizimin\/dsh-genshin-themes\/assets\/backgrounds\/.+\.webp\?v=[a-f0-9]{16}$/);
     wallpapers.add(midnight).add(lunarScene());
     lunar.hooks.changeScheme('dark');
     assert.ok(lunarScene() === midnight);
@@ -287,7 +287,7 @@ const { motionSource, localAgents, sameAgents, steleCount, petActivity } = app.h
 for (const character of Object.keys(motions)) for (const name of ['done','command1','command2','command3']) {
   const src = motionSource(character, name);
   assert.notEqual(src === motionSource(character, name), true);
-  assert.equal(src.replace(/;play=\d+;/, ';'), motions[character][name]);
+  assert.equal(src.replace(/&play=\d+$/, ''), motions[character][name]);
   assert.equal(motionSource(character, name + '-still'), motions[character][name + '-still']);
   assert.ok(dictionaries.zh[name + 'Line'] && dictionaries.en[name + 'Line']);
 }
@@ -417,7 +417,7 @@ scene.removeImage();
 assert.equal(scene.sourceFor(current()), '');
 assert.equal(current().background, 'none');
 scene.selectScenery('preset');
-assert.match(scene.sourceFor(current()), /^data:image\/webp;base64,/);
+assert.match(scene.sourceFor(current()), /^plugins\/@lizimin\/dsh-genshin-themes\/assets\/backgrounds\/.+\.webp\?v=[a-f0-9]{16}$/);
 saved.dispose();
 console.log('PASS: final sidebar position, 2 MiB photo reload, direct image CSS, reactivation after Harness default, deletion while hidden.');
 const small = { type: 'image/png', size: 2 * MiB };

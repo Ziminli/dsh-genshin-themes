@@ -1,4 +1,12 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+const { name } = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8'));
+// Keep `client.js` small enough for Git. DSH serves the exported WebPs locally.
+async function asset(path) {
+  const bytes = await readFile(new URL(`./assets/${path}`, import.meta.url));
+  const rev = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
+  return `plugins/${name}/assets/${path}?v=${rev}`;
+}
 const nations = JSON.parse(await readFile(new URL('./palettes.json', import.meta.url), 'utf8'));
 const source = await readFile(new URL('./src/client.js', import.meta.url), 'utf8');
 const art = {};
@@ -12,8 +20,7 @@ for (const nation of nations) {
     const folder = style === 'classic' ? '' : `${style}/`;
     const pair = {};
     for (const scheme of ['light', 'dark']) {
-      const data = await readFile(new URL(`./assets/backgrounds/${folder}${nation.id}-${scheme}.webp`, import.meta.url));
-      pair[scheme] = 'data:image/webp;base64,' + data.toString('base64');
+      pair[scheme] = await asset(`backgrounds/${folder}${nation.id}-${scheme}.webp`);
     }
     art[nation.id][style] = pair;
   }
@@ -27,8 +34,7 @@ for (const character of ['ayaka', 'zhongli', 'xiao', 'venti', 'aether', 'lumine'
   for (const pose of poses) {
     for (const suffix of ['', '-still']) {
       const key = pose + suffix;
-      const bytes = await readFile(new URL(`./assets/motions/${character}/${key}.webp`, import.meta.url));
-      motions[character][key] = 'data:image/webp;base64,' + bytes.toString('base64');
+      motions[character][key] = await asset(`motions/${character}/${key}.webp`);
     }
   }
 }
@@ -39,7 +45,7 @@ const replacements = {
   __SIDEBAR__: await readFile(new URL('./src/sidebar.js', import.meta.url), 'utf8'),
   __NATIONS__: JSON.stringify(nations),
   __ART__: JSON.stringify(art),
-  __CSS__: JSON.stringify(await readFile(new URL('./src/styles.css', import.meta.url), 'utf8')),
+  __CSS__: JSON.stringify((await readFile(new URL('./src/styles.css', import.meta.url), 'utf8')).replaceAll('\r\n', '\n')),
   __COMPANION__: await readFile(new URL('./src/companion-art.js', import.meta.url), 'utf8'),
   __MOTIONS__: JSON.stringify(motions),
 };
@@ -48,4 +54,8 @@ for (const [key, value] of Object.entries(replacements)) {
   if (built.split(key).length !== 2) throw new Error(`Expected exactly one ${key} placeholder`);
   built = built.replace(key, () => value);
 }
-await writeFile(new URL('./client.js', import.meta.url), built);
+const output = new URL('./client.js', import.meta.url);
+built = built.replaceAll('\r\n', '\n');
+if (process.argv.includes('--check')) {
+  if ((await readFile(output, 'utf8')).replaceAll('\r\n', '\n') !== built) throw Error('Stale client.js: run node build.mjs');
+} else await writeFile(output, built);
