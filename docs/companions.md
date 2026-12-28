@@ -2,7 +2,7 @@
 
 [English](../README.md) · [简体中文](../README.zh-CN.md)
 
-[Zhongli · 钟离](#zhongli) · [Kamisato Ayaka · 神里绫华](#ayaka) · [Xiao · 魈](#xiao) · [Venti · 温迪](#venti) · [Aether · 空](#aether) · [Lumine · 荧](#lumine) · [Raiden Shogun (Ei) · 雷电将军（影）](#raiden) · [Ganyu · 甘雨](#ganyu) · [Diluc · 迪卢克](#diluc) · [Paimon · 派蒙](#paimon)
+[Zhongli · 钟离](#zhongli) · [Kamisato Ayaka · 神里绫华](#ayaka) · [Xiao · 魈](#xiao) · [Venti · 温迪](#venti) · [Aether · 空](#aether) · [Lumine · 荧](#lumine) · [Raiden Shogun (Ei) · 雷电将军（影）](#raiden) · [Ganyu · 甘雨](#ganyu) · [Diluc · 迪卢克](#diluc) · [Paimon · 派蒙](#paimon) · [Klee · 可莉](#klee)
 
 These previews loop. In chat, each summon plays once. The last column represents three or more active subagents.
 
@@ -223,3 +223,25 @@ These previews loop. In chat, each summon plays once. The last column represents
 | ![1](gifs/paimon/command1.gif) | ![2](gifs/paimon/command2.gif) | ![3+](gifs/paimon/command3.gif) |
 
 [Flying right · 向右飞行](gifs/paimon/walk-right.gif)
+
+<a id="klee"></a>
+
+## Klee · 可莉
+
+[Full animation sheet · 完整动作总览](klee-gallery.gif)
+
+| Idle 静候 | Hug Dodoco 抱抱嘟嘟可 | Nap 小憩 | Walk 散步 | Drag 拖动 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Idle 静候](gifs/klee/idle.gif) | ![Hug Dodoco 抱抱嘟嘟可](gifs/klee/tea.gif) | ![Nap 小憩](gifs/klee/sleep.gif) | ![Walk 散步](gifs/klee/walk.gif) | ![Drag 拖动](gifs/klee/held.gif) |
+
+| Wave 挥手致意 | Craft a Jumpy Dumpty 制作蹦蹦炸弹 | Waiting 等待 | Celebrate 欢呼庆祝 | Feeling sad 难过 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Wave 挥手致意](gifs/klee/wave.gif) | ![Craft a Jumpy Dumpty 制作蹦蹦炸弹](gifs/klee/working.gif) | ![Waiting 等待](gifs/klee/waiting.gif) | ![Celebrate 欢呼庆祝](gifs/klee/done.gif) | ![Feeling sad 难过](gifs/klee/error.gif) |
+
+**Jumpy Dumpties · 蹦蹦炸弹**
+
+| 1 | 2 | 3+ |
+|:---:|:---:|:---:|
+| ![1](gifs/klee/command1.gif) | ![2](gifs/klee/command2.gif) | ![3+](gifs/klee/command3.gif) |
+
+[Walking right · 向右散步](gifs/klee/walk-right.gif)

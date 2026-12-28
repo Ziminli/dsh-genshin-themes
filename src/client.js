@@ -246,6 +246,24 @@ window.__ModuleLoader__.load({
           workingLine: '派蒙正在画星座图！', waitingLine: '接下来往哪边走呀？', doneLine: '这一轮就到这里啦！', errorLine: '星光变暗了！请查看对话里的错误信息。',
           stele1: '一颗引路星', stele2: '两颗引路星', stele3: '三颗引路星', commandHint: '每名运行中的子代理会让派蒙召出一颗引路星，最多三颗。' },
       },
+      klee: {
+        en: { name: 'Klee', showPet: 'Show Klee', tap: 'Greet Klee',
+          petHint: 'Klee · Drag or use arrow keys to move. Click for actions.',
+          idleLine: 'Where should we hide our treasure?', teaLine: 'Come here, Dodoco! Time for a hug!', waveLine: 'Hi! Want to go treasure hunting?',
+          restHint: 'Turn off walking, close the menu and move the pointer away. After 8 idle seconds, Klee will hug Dodoco. She reacts to session status, not message content.',
+          tea: 'Hug Dodoco', poseIdle: 'At rest', poseTea: 'Hug Dodoco', poseSleep: 'Nap', poseWave: 'Wave',
+          poseWorking: 'Craft a Jumpy Dumpty', poseWaiting: 'Waiting for input', poseDone: 'Celebrate', poseError: 'Feeling sad',
+          workingLine: 'I’m making a Jumpy Dumpty for Dodoco!', waitingLine: 'Which color should I use next?', doneLine: 'Hooray! That’s a wrap!', errorLine: 'Oh no… Something went wrong. Check the conversation for the error.',
+          stele1: '1 Jumpy Dumpty', stele2: '2 Jumpy Dumpties', stele3: '3 Jumpy Dumpties', commandHint: 'Klee summons one Jumpy Dumpty per running subagent, up to three.' },
+        zh: { name: '可莉', showPet: '显示可莉', tap: '向可莉打招呼',
+          petHint: '可莉 · 拖动或按方向键移动，点击互动。',
+          idleLine: '把宝藏藏在哪儿好呢？', teaLine: '嘟嘟可，快来抱抱！', waveLine: '嗨！要一起去寻宝吗？',
+          restHint: '关闭散步，收起菜单并移开鼠标。静候 8 秒后，可莉会抱抱嘟嘟可。她只响应会话状态，不读取消息内容。',
+          tea: '抱抱嘟嘟可', poseIdle: '静候', poseTea: '抱抱嘟嘟可', poseSleep: '小憩', poseWave: '挥手致意',
+          poseWorking: '制作蹦蹦炸弹', poseWaiting: '等你回应', poseDone: '欢呼庆祝', poseError: '难过',
+          workingLine: '可莉正在给嘟嘟可制作蹦蹦炸弹！', waitingLine: '接下来用什么颜色呢？', doneLine: '好耶！这一轮结束啦！', errorLine: '呜……出错了。请查看对话里的错误信息。',
+          stele1: '一枚蹦蹦炸弹', stele2: '两枚蹦蹦炸弹', stele3: '三枚蹦蹦炸弹', commandHint: '每名运行中的子代理会让可莉召出一枚蹦蹦炸弹，最多三枚。' },
+      },
     };
     function validColor(color) { return typeof color === 'string' && /^#[a-f\d]{6}$/i.test(color); }
     function normalize(value) {

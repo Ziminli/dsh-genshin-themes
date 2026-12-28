@@ -52,13 +52,13 @@ for (const file of ['index.js', 'client.js', 'cordis.patch.yml', 'icon.svg', 'RE
 assert.equal(manifest.name, '@lizimin/dsh-genshin-themes');
 assert.ok(source.includes(`id: '${manifest.name}'`));
 assert.ok((await readFile(new URL('./cordis.patch.yml', import.meta.url), 'utf8')).includes(`name: '${manifest.name}'`));
-assert.ok(manifest.engines.dsh.includes('0.3.0-rc.3'));
+assert.equal(manifest.engines.dsh, '>=0.2.0-0');
 assert.ok(!source.includes('__NATIONS__'));
 assert.ok(!/__ART__|__CSS__|__COMPANION__/.test(source));
 assert.ok(!source.includes('__MOTIONS__'));
 assert.ok(manifest.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-layout'));
 const characters = (await readdir(new URL('./assets/motions/', import.meta.url), { withFileTypes: true })).filter(e => e.isDirectory()).map(e => e.name).sort();
-assert.deepEqual(characters, ['aether', 'ayaka', 'diluc', 'ganyu', 'lumine', 'paimon', 'raiden', 'venti', 'xiao', 'zhongli']);
+assert.deepEqual(characters, ['aether', 'ayaka', 'diluc', 'ganyu', 'klee', 'lumine', 'paimon', 'raiden', 'venti', 'xiao', 'zhongli']);
 const poseMs = { idle:4800, tea:5600, sleep:6000, walk:2000, 'walk-right':2000, held:4800, wave:3600, working:4800, waiting:4800, done:3600, error:6000, command1:2400, command2:2400, command3:2400 };
 for (const character of characters) {
   for (const pose of ['idle','tea','sleep','walk','walk-right','held','wave','working','waiting','done','error','command1','command2','command3']) {
@@ -67,7 +67,7 @@ for (const character of characters) {
       const data = await readFile(new URL(`./assets/motions/${character}/${key}.webp`, import.meta.url));
       assert.equal(data.toString('ascii', 8, 12), 'WEBP');
       assert.equal(data.includes('ANMF'), !suffix, key);
-      if (!suffix && (['xiao', 'venti', 'aether', 'lumine', 'raiden', 'ganyu', 'diluc', 'paimon'].includes(character) || pose === 'done' || pose.startsWith('command'))) {
+      if (!suffix && (['xiao', 'venti', 'aether', 'lumine', 'raiden', 'ganyu', 'diluc', 'paimon', 'klee'].includes(character) || pose === 'done' || pose.startsWith('command'))) {
         const anim = data.indexOf('ANIM');
         assert.ok(anim > 0);
         assert.equal(data.readUInt16LE(anim + 12), pose.startsWith('command') ? 1 : 0, key);

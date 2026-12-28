@@ -29,7 +29,7 @@ for (const nation of nations) {
 const poses = ['idle','tea','sleep','walk','walk-right','held','wave','working','waiting','done','error','command1','command2','command3'];
 const motions = {};
 // Keep existing selector order and fail before writing if a pack is missing.
-for (const character of ['ayaka', 'zhongli', 'xiao', 'venti', 'aether', 'lumine', 'raiden', 'ganyu', 'diluc', 'paimon']) {
+for (const character of ['ayaka', 'zhongli', 'xiao', 'venti', 'aether', 'lumine', 'raiden', 'ganyu', 'diluc', 'paimon', 'klee']) {
   motions[character] = {};
   for (const pose of poses) {
     for (const suffix of ['', '-still']) {

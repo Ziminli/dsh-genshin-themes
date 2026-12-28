@@ -1,6 +1,12 @@
 # Changelog
 
-## 1.2.1 — 2026-12-24
+## 1.2.2 — 2026-12-28
+
+- Widened the default DSH compatibility declaration to `>=0.2.0-0`, including DSH 0.4.x and future compatible major/minor releases.
+
+- Prevent missing-client startup failures on script-free GitHub installs by shipping a small client entry and resolving local WebP assets through DSH.
+
+- Added Klee with 14 animations and reduced-motion stills. She hugs Dodoco during breaks, crafts a toy-like Jumpy Dumpty while working and summons up to three Jumpy Dumpties for active subagents.
 
 - Fixed a missing client entry that could prevent Harness from starting after a GitHub installation. The client and local WebP assets now ship in Git and npm without requiring install scripts.
 - Added recovery instructions and a clean-checkout packaging test. Replace affected GitHub installs with the npm package or the attached release tarball.

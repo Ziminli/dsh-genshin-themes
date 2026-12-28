@@ -200,7 +200,7 @@ for (const character of Object.keys(motions)) {
   }
 }
 assert.deepEqual(Object.keys(dictionaries.en).sort(), Object.keys(dictionaries.zh).sort());
-assert.deepEqual([...characters], ['ayaka', 'zhongli', 'xiao', 'venti', 'aether', 'lumine', 'raiden', 'ganyu', 'diluc', 'paimon']);
+assert.deepEqual([...characters], ['ayaka', 'zhongli', 'xiao', 'venti', 'aether', 'lumine', 'raiden', 'ganyu', 'diluc', 'paimon', 'klee']);
 assert.deepEqual(Object.keys(motions).sort(), [...characters].sort());
 assert.deepEqual(Object.keys(companions).sort(), [...characters].sort());
 for (const [id, locale, name, action, work, labels] of [
@@ -214,6 +214,8 @@ for (const [id, locale, name, action, work, labels] of [
   ['diluc', 'zh', '迪卢克', /喝葡萄汁/, /猎鹰停在手套上/, ['一簇火焰', '两簇火焰', '三簇火焰']],
   ['paimon', 'en', 'Paimon', /eat a honey roast/i, /chart a constellation/i, ['1 guiding star', '2 guiding stars', '3 guiding stars']],
   ['paimon', 'zh', '派蒙', /吃蜜酱胡萝卜煎肉/, /绘制星座图/, ['一颗引路星', '两颗引路星', '三颗引路星']],
+  ['klee', 'en', 'Klee', /hug Dodoco/i, /craft a Jumpy Dumpty/i, ['1 Jumpy Dumpty', '2 Jumpy Dumpties', '3 Jumpy Dumpties']],
+  ['klee', 'zh', '可莉', /抱抱嘟嘟可/, /制作蹦蹦炸弹/, ['一枚蹦蹦炸弹', '两枚蹦蹦炸弹', '三枚蹦蹦炸弹']],
   ['lumine', 'en', 'Lumine', /smell a flower/i, /constellation/i, ['1 Inteyvat', '2 Inteyvats', '3 Inteyvats']],
   ['lumine', 'zh', '荧', /闻花香/, /星座/, ['一朵因提瓦特花', '两朵因提瓦特花', '三朵因提瓦特花']],
 ]) {
@@ -242,7 +244,7 @@ for (const [locale, lyre, wind, crystalfly] of [['en', /lyre/i, /wind/i, /Anemo 
   const labels = locale === 'en' ? ['1 Anemo Crystalfly', '2 Anemo Crystalflies', '3 Anemo Crystalflies'] : ['一只风晶蝶', '两只风晶蝶', '三只风晶蝶'];
   assert.deepEqual([text.stele1, text.stele2, text.stele3], labels);
   for (const key of ['workingLine','waitingLine','doneLine','errorLine']) assert.ok(text[key]);
-  for (const id of ['xiao', 'venti', 'aether', 'lumine', 'raiden', 'ganyu', 'diluc', 'paimon']) {
+  for (const id of ['xiao', 'venti', 'aether', 'lumine', 'raiden', 'ganyu', 'diluc', 'paimon', 'klee']) {
     for (const key of ['poseIdle','poseTea','poseSleep','poseWave','poseWorking','poseWaiting','poseDone','poseError']) {
       assert.ok(companions[id][locale][key], `${locale}.${id}.${key}`);
     }
@@ -317,7 +319,7 @@ assert.equal(petActivity('a','idle',2,{id:'other',phase:'idle',name:'done'}),'co
 assert.equal(petActivity('a','idle',2,{id:'a',phase:'idle',name:'done'}),'done');
 assert.equal(petActivity('a','error',2,{id:'a',phase:'error',name:'error'}),'error');
 assert.equal(reaction(previous,'a','working'),null);
-console.log('PASS: seven glass zones, presets, migration, sidebar styles, bilingual keys, ten companions with matching en/zh keys, 520 pose checks, replay, nested subagent counts, status priority and session isolation.');
+ console.log('PASS: seven glass zones, presets, migration, sidebar styles, bilingual keys, eleven companions with matching en/zh keys, 572 pose checks, replay, nested subagent counts, status priority and session isolation.');
 assert.deepEqual(app.entries.map(e => e.config.name), ['plugins.bundle.config', 'shell.overlay','main','sidebar.panellist']);
 assert.equal(app.entries[2].config.key,app.entries[3].config.id);
 assert.equal(app.entries[3].config.order, Number.MAX_SAFE_INTEGER);
